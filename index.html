@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Icybee — AI-Powered Digital Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #050508;
+      --bg2: #0d0d14;
+      --surface: #12121c;
+      --border: rgba(255,255,255,0.07);
+      --accent: #6c63ff;
+      --accent2: #a78bfa;
+      --accent3: #38bdf8;
+      --green: #34d399;
+      --text: #f0f0ff;
+      --muted: #8b8ba7;
+      --gradient: linear-gradient(135deg, #6c63ff 0%, #a78bfa 50%, #38bdf8 100%);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 6%;
+      backdrop-filter: blur(20px);
+      background: rgba(5,5,8,0.7);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover::before { background: rgba(255,255,255,0.1); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 6% 80px;
+      position: relative;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,99,255,0.18) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -55%);
+      pointer-events: none;
+    }
+
+    .hero-glow2 {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56,189,248,0.1) 0%, transparent 70%);
+      top: 30%;
+      right: 10%;
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      border: 1px solid rgba(108,99,255,0.4);
+      background: rgba(108,99,255,0.08);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent2);
+      margin-bottom: 2rem;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -2px;
+      max-width: 900px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+
+    .btn-lg {
+      padding: 14px 32px;
+      font-size: 1rem;
+      border-radius: 10px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-section {
+      padding: 40px 0;
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .marquee-section::before, .marquee-section::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 150px;
+      z-index: 1;
+    }
+
+    .marquee-section::before {
+      left: 0;
+      background: linear-gradient(to right, var(--bg), transparent);
+    }
+
+    .marquee-section::after {
+      right: 0;
+      background: linear-gradient(to left, var(--bg), transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+
+    .marquee-track:hover { animation-play-state: paused; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 40px;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .marquee-icon {
+      font-size: 1.1rem;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 100px 6%;
+      position: relative;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      max-width: 560px;
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 4rem;
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      background: var(--bg2);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .service-card {
+      background: var(--surface);
+      padding: 2.5rem;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--gradient);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .service-card:hover { background: #16162a; }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .icon-purple { background: rgba(108,99,255,0.15); }
+    .icon-blue { background: rgba(56,189,248,0.15); }
+    .icon-green { background: rgba(52,211,153,0.15); }
+    .icon-pink { background: rgba(244,114,182,0.15); }
+    .icon-orange { background: rgba(251,146,60,0.15); }
+    .icon-teal { background: rgba(45,212,191,0.15); }
+
+    .service-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 1.2rem;
+    }
+
+    .tag {
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), var(--accent), var(--border), transparent);
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step-num {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+    }
+
+    .step-num::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--surface);
+      z-index: -1;
+      border: 1px solid var(--border);
+    }
+
+    .step h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+
+    /* ── FEATURES ── */
+    #features {
+      background: var(--bg2);
+    }
+
+    .features-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1.5rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .feature-item:hover {
+      border-color: rgba(108,99,255,0.3);
+      background: #16162a;
+    }
+
+    .feature-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .feature-item h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .feature-item p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .feature-visual {
+      position: relative;
+    }
+
+    .chat-demo {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chat-demo::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .chat-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .chat-name { font-size: 0.875rem; font-weight: 600; }
+    .chat-status { font-size: 0.72rem; color: var(--green); }
+
+    .chat-messages {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .chat-msg {
+      max-width: 85%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .msg-user {
+      background: rgba(108,99,255,0.2);
+      border: 1px solid rgba(108,99,255,0.3);
+      align-self: flex-end;
+      color: var(--text);
+    }
+
+    .msg-bot {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      color: var(--muted);
+    }
+
+    .typing {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: fit-content;
+    }
+
+    .typing span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+      animation: typingDot 1.2s infinite;
+    }
+
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typingDot {
+      0%, 100% { opacity: 0.3; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(108,99,255,0.3);
+    }
+
+    .pricing-card.featured {
+      border-color: rgba(108,99,255,0.5);
+      background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(56,189,248,0.05));
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gradient);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 100px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .plan-name {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .plan-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .plan-period {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .plan-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin: 1.2rem 0;
+      padding: 1.2rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      line-height: 1.6;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 2rem;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .plan-features li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      background: var(--bg2);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s;
+    }
+
+    .testimonial:hover {
+      border-color: rgba(108,99,255,0.25);
+      transform: translateY(-2px);
+    }
+
+    .stars {
+      color: #fbbf24;
+      font-size: 0.875rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-text {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .author-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .author-role {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 120px 6%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(108,99,255,0.15) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .cta-section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      margin-bottom: 1.2rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-section p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 60px 6% 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      line-height: 1.7;
+      margin-top: 1rem;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-col a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--text); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.2s;
+      color: var(--muted);
+    }
+
+    .social-link:hover {
+      border-color: rgba(108,99,255,0.4);
+      background: rgba(108,99,255,0.1);
+      color: var(--text);
+    }
+
+    /* ── MOBILE MENU ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-up-delay-1 { transition-delay: 0.1s; }
+    .fade-up-delay-2 { transition-delay: 0.2s; }
+    .fade-up-delay-3 { transition-delay: 0.3s; }
+    .fade-up-delay-4 { transition-delay: 0.4s; }
+    .fade-up-delay-5 { transition-delay: 0.5s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .features-layout { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .steps::before { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+      .hero-stats { gap: 1.5rem; }
+    }
+
+    /* ── GRADIENT BORDER CARD ── */
+    .gradient-border {
+      position: relative;
+      border-radius: 20px;
+    }
+
+    .gradient-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 21px;
+      background: var(--gradient);
+      z-index: -1;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="logo">⬡ Icybee</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how-it-works">Process</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#" class="btn btn-ghost">Login</a>
+    <a href="#contact" class="btn btn-primary">Get Started →</a>
+  </div>
+  <button class="hamburger" onclick="this.classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="badge fade-up">
+    <span class="badge-dot"></span>
+    Now offering RAG-powered AI solutions
+  </div>
+
+  <h1 class="fade-up fade-up-delay-1">
+    Build Smarter Products<br />with <span class="gradient-text">AI-First</span> Development
+  </h1>
+
+  <p class="fade-up fade-up-delay-2">
+    Icybee helps startups and businesses ship intelligent web products — from full-stack websites to RAG chatbots and custom AI agents — faster than ever before.
+  </p>
+
+  <div class="hero-btns fade-up fade-up-delay-3">
+    <a href="#contact" class="btn btn-primary btn-lg">Start Your Project →</a>
+    <a href="#services" class="btn btn-ghost btn-lg">Explore Services</a>
+  </div>
+
+  <div class="hero-stats fade-up fade-up-delay-4">
+    <div class="stat">
+      <div class="stat-num">50+</div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Client Satisfaction</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3×</div>
+      <div class="stat-label">Faster Delivery</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Support</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <!-- first copy -->
+    <div class="marquee-item"><span class="marquee-icon">⚡</span> React & Next.js</div>
+    <div class="marquee-item"><span class="marquee-icon">🤖</span> RAG Chatbots</div>
+    <div class="marquee-item"><span class="marquee-icon">🔷</span> LangChain</div>
+    <div class="marquee-item"><span class="marquee-icon">🌐</span> Full-Stack Dev</div>
+    <div class="marquee-item"><span class="marquee-icon">🧠</span> OpenAI & Claude</div>
+    <div class="marquee-item"><span class="marquee-icon">🗄️</span> Vector Databases</div>
+    <div class="marquee-item"><span class="marquee-icon">☁️</span> Cloud Deployment</div>
+    <div class="marquee-item"><span class="marquee-icon">📊</span> AI Analytics</div>
+    <div class="marquee-item"><span class="marquee-icon">🔐</span> Auth & Security</div>
+    <div class="marquee-item"><span class="marquee-icon">🚀</span> API Development</div>
+    <div class="marquee-item"><span class="marquee-icon">🎨</span> UI/UX Design</div>
+    <div class="marquee-item"><span class="marquee-icon">📱</span> Mobile Responsive</div>
+    <!-- second copy for infinite loop -->
+    <div class="marquee-item"><span class="marquee-icon">⚡</span> React & Next.js</div>
+    <div class="marquee-item"><span class="marquee-icon">🤖</span> RAG Chatbots</div>
+    <div class="marquee-item"><span class="marquee-icon">🔷</span> LangChain</div>
+    <div class="marquee-item"><span class="marquee-icon">🌐</span> Full-Stack Dev</div>
+    <div class="marquee-item"><span class="marquee-icon">🧠</span> OpenAI & Claude</div>
+    <div class="marquee-item"><span class="marquee-icon">🗄️</span> Vector Databases</div>
+    <div class="marquee-item"><span class="marquee-icon">☁️</span> Cloud Deployment</div>
+    <div class="marquee-item"><span class="marquee-icon">📊</span> AI Analytics</div>
+    <div class="marquee-item"><span class="marquee-icon">🔐</span> Auth & Security</div>
+    <div class="marquee-item"><span class="marquee-icon">🚀</span> API Development</div>
+    <div class="marquee-item"><span class="marquee-icon">🎨</span> UI/UX Design</div>
+    <div class="marquee-item"><span class="marquee-icon">📱</span> Mobile Responsive</div>
+  </div>
+</div>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-label fade-up">What We Build</div>
+    <h2 class="section-title fade-up fade-up-delay-1">Services built for the<br />AI era</h2>
+    <p class="section-desc fade-up fade-up-delay-2">From intelligent chatbots to full-stack web platforms, we deliver AI-powered solutions tailored to your exact needs.</p>
+  </div>
+
+  <div class="services-grid fade-up">
+    <div class="service-card">
+      <div class="service-icon icon-purple">🌐</div>
+      <h3>Web Development</h3>
+      <p>Pixel-perfect, performant websites and web apps built with modern frameworks. SEO-optimized and conversion-focused from the ground up.</p>
+      <div class="service-tags">
+        <span class="tag">Next.js</span>
+        <span class="tag">React</span>
+        <span class="tag">TypeScript</span>
+        <span class="tag">Tailwind</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-blue">🤖</div>
+      <h3>RAG Chatbots</h3>
+      <p>Intelligent chatbots powered by retrieval-augmented generation. Feed your docs, PDFs, or databases — get accurate, context-aware answers.</p>
+      <div class="service-tags">
+        <span class="tag">LangChain</span>
+        <span class="tag">Pinecone</span>
+        <span class="tag">OpenAI</span>
+        <span class="tag">Claude</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-green">🔗</div>
+      <h3>API & Backend</h3>
+      <p>Scalable REST and GraphQL APIs with secure auth, real-time capabilities, and cloud-native infrastructure that grows with your product.</p>
+      <div class="service-tags">
+        <span class="tag">Node.js</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Redis</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-pink">🧠</div>
+      <h3>AI Agents & Automation</h3>
+      <p>Custom AI agents that automate complex workflows — from lead qualification and content generation to data processing pipelines.</p>
+      <div class="service-tags">
+        <span class="tag">Agents</span>
+        <span class="tag">LangGraph</span>
+        <span class="tag">n8n</span>
+        <span class="tag">Zapier</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-orange">🖥️</div>
+      <h3>SaaS MVP Development</h3>
+      <p>End-to-end SaaS product development with auth, billing, dashboards, and onboarding flows — ready to launch in weeks, not months.</p>
+      <div class="service-tags">
+        <span class="tag">Auth.js</span>
+        <span class="tag">Stripe</span>
+        <span class="tag">Supabase</span>
+        <span class="tag">Vercel</span>
+      </div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon icon-teal">📊</div>
+      <h3>AI Dashboard & Analytics</h3>
+      <p>Interactive data dashboards powered by AI insights. Turn raw data into actionable intelligence with beautiful visualizations.</p>
+      <div class="service-tags">
+        <span class="tag">D3.js</span>
+        <span class="tag">Recharts</span>
+        <span class="tag">Langfuse</span>
+        <span class="tag">Grafana</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="how-it-works" style="background: var(--bg2);">
+  <div class="section-header">
+    <div class="section-label fade-up">Our Process</div>
+    <h2 class="section-title fade-up fade-up-delay-1">From idea to launch<br />in 4 simple steps</h2>
+  </div>
+
+  <div class="steps">
+    <div class="step fade-up">
+      <div class="step-num">01</div>
+      <h3>Discovery Call</h3>
+      <p>We understand your goals, tech stack, and timeline in a focused 30-min session.</p>
+    </div>
+    <div class="step fade-up fade-up-delay-1">
+      <div class="step-num">02</div>
+      <h3>Proposal & Plan</h3>
+      <p>We send a detailed scope, timeline, and fixed quote — no surprise invoices.</p>
+    </div>
+    <div class="step fade-up fade-up-delay-2">
+      <div class="step-num">03</div>
+      <h3>Build & Iterate</h3>
+      <p>Agile sprints with weekly demos. You see progress every step of the way.</p>
+    </div>
+    <div class="step fade-up fade-up-delay-3">
+      <div class="step-num">04</div>
+      <h3>Launch & Support</h3>
+      <p>We deploy, monitor, and support your product post-launch so you can focus on growth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section id="features">
+  <div class="features-layout">
+    <div>
+      <div class="section-label fade-up">Why Icybee</div>
+      <h2 class="section-title fade-up fade-up-delay-1">AI-native from<br />day one</h2>
+      <p class="section-desc fade-up fade-up-delay-2" style="margin-bottom: 2rem;">
+        We don't bolt AI on as an afterthought. Every product we build is designed with intelligence at its core.
+      </p>
+      <div class="features-list fade-up fade-up-delay-3">
+        <div class="feature-item">
+          <div class="feature-dot icon-purple">⚡</div>
+          <div>
+            <h4>Lightning Fast Delivery</h4>
+            <p>Ship your MVP in 2–4 weeks with our battle-tested AI-assisted development process.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot icon-blue">🔒</div>
+          <div>
+            <h4>Enterprise-Grade Security</h4>
+            <p>All data is encrypted in transit and at rest. SOC2-ready architecture out of the box.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot icon-green">📈</div>
+          <div>
+            <h4>Built to Scale</h4>
+            <p>From 10 to 10 million users, our cloud-native stack handles any load gracefully.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot icon-teal">🔄</div>
+          <div>
+            <h4>Seamless Integrations</h4>
+            <p>Connect to 100+ tools — Slack, HubSpot, Notion, Stripe, and your existing stack.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-visual fade-up fade-up-delay-2">
+      <div class="chat-demo gradient-border">
+        <div class="chat-header">
+          <div class="chat-avatar">🤖</div>
+          <div>
+            <div class="chat-name">Icybee AI Assistant</div>
+            <div class="chat-status">● Online · Powered by RAG</div>
+          </div>
+        </div>
+        <div class="chat-messages">
+          <div class="chat-msg msg-user">What's our Q3 revenue from the uploaded report?</div>
+          <div class="chat-msg msg-bot">Based on your Q3 Financial Report (page 12), total revenue was <strong style="color:var(--text)">$2.4M</strong> — up 34% YoY. Top contributor: Enterprise tier at $1.1M. 📊</div>
+          <div class="chat-msg msg-user">Which segment grew fastest?</div>
+          <div class="typing"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section id="pricing" style="background: var(--bg2);">
+  <div class="section-header">
+    <div class="section-label fade-up">Pricing</div>
+    <h2 class="section-title fade-up fade-up-delay-1">Simple, transparent pricing</h2>
+    <p class="section-desc fade-up fade-up-delay-2">No retainers. No hidden fees. Just honest project-based pricing with clear deliverables.</p>
+  </div>
+
+  <div class="pricing-grid fade-up">
+    <div class="pricing-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">$999</div>
+      <div class="plan-period">one-time project</div>
+      <div class="plan-desc">Perfect for landing pages, portfolio sites, and simple chatbot integrations.</div>
+      <ul class="plan-features">
+        <li>1 landing page / website</li>
+        <li>1 AI chatbot integration</li>
+        <li>Mobile responsive design</li>
+        <li>Basic SEO setup</li>
+        <li>1 revision round</li>
+        <li>7-day delivery</li>
+      </ul>
+      <a href="#contact" class="btn btn-ghost" style="width:100%; justify-content:center;">Get Started</a>
+    </div>
+
+    <div class="pricing-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="plan-name">Growth</div>
+      <div class="plan-price" style="background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">$2,999</div>
+      <div class="plan-period">per project</div>
+      <div class="plan-desc">Full-stack web app with RAG chatbot, auth, and admin dashboard.</div>
+      <ul class="plan-features">
+        <li>Full web application</li>
+        <li>RAG chatbot with your data</li>
+        <li>Auth & user management</li>
+        <li>Admin dashboard</li>
+        <li>API development</li>
+        <li>3 revision rounds</li>
+        <li>14-day delivery</li>
+        <li>30-day post-launch support</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary" style="width:100%; justify-content:center;">Get Started →</a>
+    </div>
+
+    <div class="pricing-card">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-price">Custom</div>
+      <div class="plan-period">tailored engagement</div>
+      <div class="plan-desc">For complex SaaS platforms, AI pipelines, and long-term partnerships.</div>
+      <ul class="plan-features">
+        <li>Everything in Growth</li>
+        <li>Multi-agent AI systems</li>
+        <li>Custom integrations</li>
+        <li>Dedicated dev team</li>
+        <li>SLA guarantee</li>
+        <li>Unlimited revisions</li>
+        <li>Ongoing retainer option</li>
+      </ul>
+      <a href="#contact" class="btn btn-ghost" style="width:100%; justify-content:center;">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="section-header">
+    <div class="section-label fade-up">Social Proof</div>
+    <h2 class="section-title fade-up fade-up-delay-1">Loved by builders worldwide</h2>
+  </div>
+
+  <div class="testimonials-grid fade-up">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Icybee built our RAG-powered support bot in under 3 weeks. It handles 80% of customer queries automatically — our support costs dropped by half."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background: linear-gradient(135deg,#6c63ff,#a78bfa);">S</div>
+        <div>
+          <div class="author-name">Sarah Chen</div>
+          <div class="author-role">CTO at NexaFlow</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"The team delivered our entire SaaS MVP — auth, billing, dashboard, and AI features — in 3 weeks. Exceptional quality and communication throughout."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background: linear-gradient(135deg,#38bdf8,#34d399);">M</div>
+        <div>
+          <div class="author-name">Marcus Adeyemi</div>
+          <div class="author-role">Founder at DataPulse</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"We went from idea to live product in 4 weeks. The AI dashboard they built processes our data in real-time — our investors were blown away at demo day."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar" style="background: linear-gradient(135deg,#f472b6,#fb923c);">P</div>
+        <div>
+          <div class="author-name">Priya Nair</div>
+          <div class="author-role">CEO at Vantix AI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section" id="contact">
+  <div class="cta-glow"></div>
+  <div class="section-label fade-up" style="margin-bottom:1rem;">Ready?</div>
+  <h2 class="fade-up fade-up-delay-1">Let's build something<br /><span style="background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">extraordinary together</span></h2>
+  <p class="fade-up fade-up-delay-2">Book a free 30-minute discovery call. No commitment — just a conversation about your vision.</p>
+  <div class="fade-up fade-up-delay-3" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+    <a href="mailto:hello@icybee.ai" class="btn btn-primary btn-lg">Book a Free Call →</a>
+    <a href="mailto:hello@icybee.ai" class="btn btn-ghost btn-lg">hello@icybee.ai</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">⬡ Icybee</div>
+      <p>AI-first development studio helping ambitious founders ship smarter products, faster.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Web Development</a></li>
+        <li><a href="#services">RAG Chatbots</a></li>
+        <li><a href="#services">AI Agents</a></li>
+        <li><a href="#services">SaaS MVPs</a></li>
+        <li><a href="#services">API Development</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#how-it-works">Our Process</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#testimonials">Case Studies</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="mailto:hello@icybee.ai">hello@icybee.ai</a></li>
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Icybee. All rights reserved.</span>
+    <div class="social-links">
+      <a class="social-link" href="#" title="Twitter">𝕏</a>
+      <a class="social-link" href="#" title="LinkedIn">in</a>
+      <a class="social-link" href="#" title="GitHub">⌥</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Typing animation restart
+  setInterval(() => {
+    const typing = document.querySelector('.typing');
+    if (typing) {
+      typing.style.animation = 'none';
+      setTimeout(() => typing.style.animation = '', 10);
+    }
+  }, 3000);
+
+  // Smooth nav opacity on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      nav.style.background = 'rgba(5,5,8,0.95)';
+    } else {
+      nav.style.background = 'rgba(5,5,8,0.7)';
+    }
+  });
+</script>
+
+</body>
+</html>

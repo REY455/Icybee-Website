@@ -1,0 +1,20 @@
+# Ignore dependency folders
+node_modules/
+bin/
+obj/
+
+# Ignore local environment/secret files
+.env
+.env.local
+
+# Ignore OS-specific files
+.DS_Store
+Thumbs.db
+
+# Ignore log files
+*.log
+
+# Ignore IDE specific settings
+.vscode/
+.idea/
+.next
