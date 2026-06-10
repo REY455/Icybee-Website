@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -39,9 +40,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${playfair.variable} scroll-smooth`}
+      className={`${inter.variable} ${playfair.variable}`}
     >
-      <body className="bg-stone-50 text-zinc-900 antialiased overflow-x-hidden">
+      <body className="bg-[#f8fafc] text-zinc-900 antialiased overflow-x-hidden">
+        <SmoothScroll />
         {children}
       </body>
     </html>

@@ -7,49 +7,42 @@ const services: {
   icon: IconName;
   title: string;
   desc: string;
-  tags: string[];
   accent: string;
 }[] = [
   {
     icon: "globe",
     title: "Web Development",
     desc: "Pixel-perfect, performant websites and web apps built with modern frameworks. SEO-optimised and conversion-focused from day one.",
-    tags: ["Next.js", "React", "TypeScript", "Tailwind"],
     accent: "bg-blush/20",
   },
   {
     icon: "bot",
     title: "RAG Chatbots",
     desc: "Intelligent chatbots powered by retrieval-augmented generation. Feed your docs, PDFs, or databases — get accurate, context-aware answers.",
-    tags: ["LangChain", "Pinecone", "OpenAI", "Claude"],
     accent: "bg-silver/25",
   },
   {
     icon: "link",
     title: "API & Backend",
     desc: "Scalable REST and GraphQL APIs with secure auth, real-time capabilities, and cloud-native infrastructure that scales with your growth.",
-    tags: ["Node.js", "FastAPI", "PostgreSQL", "Redis"],
     accent: "bg-parchment-dark",
   },
   {
     icon: "brain",
     title: "AI Agents & Automation",
     desc: "Custom AI agents that automate complex workflows — from lead qualification and content generation to full data processing pipelines.",
-    tags: ["LangGraph", "Autogen", "n8n", "Zapier"],
     accent: "bg-blush/15",
   },
   {
     icon: "monitor",
     title: "SaaS MVP Development",
     desc: "End-to-end SaaS product development with auth, billing, and dashboards. Ship a production-ready product in weeks, not months.",
-    tags: ["Supabase", "Stripe", "Auth.js", "Vercel"],
     accent: "bg-silver/20",
   },
   {
     icon: "chart",
     title: "AI Dashboards",
     desc: "Interactive dashboards powered by AI insights. Turn raw business data into actionable intelligence with real-time visualisations.",
-    tags: ["D3.js", "Recharts", "Langfuse", "Grafana"],
     accent: "bg-parchment-dark",
   },
 ];
@@ -119,31 +112,7 @@ function TiltCard({ service, index }: { service: typeof services[0]; index: numb
         <h3 className="font-serif text-lg font-semibold text-taupe mb-2.5" style={{ transform: "translateZ(10px)" }}>
           {service.title}
         </h3>
-        <p className="text-sm text-olive leading-relaxed mb-5">{service.desc}</p>
-
-        {/* Tags */}
-        <motion.div
-          className="flex flex-wrap gap-1.5"
-          initial="hidden"
-          whileHover="visible"
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.04 } },
-          }}
-        >
-          {service.tags.map((tag) => (
-            <motion.span
-              key={tag}
-              variants={{
-                hidden: { opacity: 0.7, scale: 0.97 },
-                visible: { opacity: 1, scale: 1, transition: { type: "spring", stiffness: 300 } },
-              }}
-              className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-parchment-dark text-olive border border-silver/50"
-            >
-              {tag}
-            </motion.span>
-          ))}
-        </motion.div>
+        <p className="text-sm text-olive leading-relaxed">{service.desc}</p>
       </motion.div>
     </motion.div>
   );

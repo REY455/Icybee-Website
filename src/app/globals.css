@@ -10,7 +10,7 @@
   --font-sans: var(--font-inter);
   --font-display: var(--font-playfair);
 
-  --background: #fafaf9;
+  --background: #f8fafc;
   --foreground: #18181b;
 
   --accent: #ff7b54;
@@ -22,7 +22,7 @@
 ========================================== */
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {

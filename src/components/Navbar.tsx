@@ -38,22 +38,28 @@ export default function Navbar() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          <Link href="/" className="font-serif text-xl font-bold text-taupe flex items-center gap-2 select-none">
-<motion.span
-  className="w-24 h-24 rounded-lg overflow-hidden flex items-center justify-center"
-  whileHover={{ scale: 1.12, rotate: 6 }}
-  transition={{ type: "spring", stiffness: 400, damping: 15 }}
+<Link
+  href="/"
+  className="font-serif font-bold text-taupe flex items-center gap-1 select-none"
 >
-  <Image
-    src={logo}
-    width={96}
-    height={96}
-    alt="Icybee logo"
-    className="object-contain"
-  />
-</motion.span>
-            ICYBEE
-          </Link>
+  <motion.span
+    className="w-24 h-24 rounded-lg overflow-hidden flex items-center justify-center flex-shrink-0"
+    whileHover={{ scale: 1.12, rotate: 6 }}
+    transition={{ type: "spring", stiffness: 400, damping: 15 }}
+  >
+    <Image
+      src={logo}
+      width={96}
+      height={96}
+      alt="Icybee logo"
+      className="object-contain"
+    />
+  </motion.span>
+
+<span className="text-2xl font-bold -ml-5">
+  ICYBEE
+</span>
+</Link>
         </motion.div>
 
         {/* Desktop links */}
